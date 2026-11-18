@@ -2,6 +2,12 @@ from abc import ABC, abstractmethod
 from tokenizer import Tokenizer
 from pricing import PricingPlan
 from exceptions import InvalidPromptError
+from enum import Enum
+
+
+class ModelType(Enum):
+    CHAT = "chat"
+    EMBEDDING = "embedding"
 
 
 class LanguageModel(ABC):
@@ -20,6 +26,7 @@ class LanguageModel(ABC):
     """
 
     total_models: int = 0
+    model_type: ModelType = ModelType.CHAT
 
     def __init__(
         self,
@@ -64,7 +71,7 @@ class LanguageModel(ABC):
         self.__is_active = bool(value)
 
     @abstractmethod
-    def generate_response(self, prompt: str) -> str:
+    def generate_response(self, prompt: str) -> str | list[float]:
         """Generate a simulated response to a prompt.
 
         Args:
@@ -200,6 +207,17 @@ class LoggingMixin:
             message: The message to log.
         """
         print(f"[LOG] {message}")
+
+
+class EmbeddingModel(LanguageModel, LoggingMixin):
+    """A simulated embedding model that returns vector representations."""
+
+    model_type: ModelType = ModelType.EMBEDDING
+
+    def generate_response(self, prompt: str) -> list[float]:
+        self.log(f"Generating embeddings with {self.model_name}")
+        self._validate_prompt(prompt)
+        return [0.12, 0.45, 0.88, 0.31]
 
 
 class GPTModel(LanguageModel, LoggingMixin):
