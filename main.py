@@ -7,8 +7,9 @@ from exceptions import InvalidPromptError
 
 def main() -> None:
     """Run comprehensive tests across all system components."""
-    standard_plan = PricingPlan(plan_name="Standard", price_per_1000_tokens=0.06)
+    standard_plan = PricingPlan(plan_name="Standard", price_per_1000_tokens=0.04)
     local_plan = PricingPlan(plan_name="Local-Free", price_per_1000_tokens=0.0)
+    embadding_paln = PricingPlan(plan_name="Embedding", price_per_1000_tokens=0.9)
 
     gpt = GPTModel(
         model_name="GPT-Model",
@@ -29,7 +30,7 @@ def main() -> None:
         pricing_plan=local_plan,
     )
 
-    print("--- Model Information & Magic Methods ---")
+    print("\n--- Model Information & Magic Methods ---")
     gpt.display_info()
     print(f"Total Models Created: {LanguageModel.get_total_models()}")
     print(f"str: {gpt} | repr: {repr(gpt)} | len: {len(gpt)} | eq: {gpt == llama}\n")
@@ -45,7 +46,8 @@ def main() -> None:
     print("--- Encapsulation Testing ---")
     print(f"Original GPT temperature: {gpt.temperature}")
     gpt.temperature = 1.2
-    print(f"Updated GPT temperature: {gpt.temperature}")
+    print(f"Updated GPT temperature to: {gpt.temperature}")
+    print("Try updating GPT temperature to 4.0")
     try:
         gpt.temperature = 4.0
     except ValueError as error:
@@ -74,16 +76,16 @@ def main() -> None:
     conversation.send_message("Explain object-oriented programming")
     conversation.display_history()
 
-    print("--- Embedding Model ---")
-    embedding = EmbeddingModel("Embed-Model", "OpenAI", 8191, 0.0, pricing)
+    print("\n--- Embedding Model ---")
+    embedding = EmbeddingModel("Embed-Model", "OpenAI", 8191, 0.0, embadding_paln)
     manager.add_model(embedding)
 
     print(embedding.generate_response("Hello world"))  # [0.12, 0.45, 0.88, 0.31]
     print(embedding.model_type)  # ModelType.EMBEDDING
 
-    print("Chat models:")
+    print("\nChat models:")
     manager.list_models(ModelType.CHAT)
-    print("Embedding models:")
+    print("\nEmbedding models:")
     manager.list_models(ModelType.EMBEDDING)
 
 
