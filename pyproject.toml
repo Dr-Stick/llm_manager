@@ -7,7 +7,9 @@ authors = [
     { name = "suhail aftab", email = "github@sohailoo.com" }
 ]
 requires-python = ">=3.15.2"
-dependencies = []
+dependencies = [
+    "gradio>=6.32.0",
+]
 
 [project.scripts]
 docstring = "docstring:main"
