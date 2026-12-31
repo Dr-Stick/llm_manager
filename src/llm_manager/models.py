@@ -1,8 +1,9 @@
 from abc import ABC, abstractmethod
-from tokenizer import Tokenizer
-from pricing import PricingPlan
-from exceptions import InvalidPromptError
 from enum import Enum
+
+from .exceptions import InvalidPromptError
+from .pricing import PricingPlan
+from .tokenizer import Tokenizer
 
 
 class ModelType(Enum):

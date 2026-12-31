@@ -1,4 +1,4 @@
-from models import LanguageModel
+from .models import LanguageModel
 
 
 class Conversation:

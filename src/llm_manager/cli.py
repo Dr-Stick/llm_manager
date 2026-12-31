@@ -1,8 +1,8 @@
-from models import LanguageModel, GPTModel, LlamaModel, ModelType, EmbeddingModel
-from pricing import PricingPlan
-from manager import ModelManager
-from conversation import Conversation
-from exceptions import InvalidPromptError
+from .conversation import Conversation
+from .exceptions import InvalidPromptError
+from .manager import ModelManager
+from .models import EmbeddingModel, GPTModel, LanguageModel, LlamaModel, ModelType
+from .pricing import PricingPlan
 
 
 def main() -> None:

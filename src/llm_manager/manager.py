@@ -1,4 +1,4 @@
-from models import LanguageModel, ModelType
+from .models import LanguageModel, ModelType
 
 
 class ModelManager:

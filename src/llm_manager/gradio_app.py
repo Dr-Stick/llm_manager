@@ -1,11 +1,11 @@
 
 import gradio as gr
 
-from models import GPTModel, LlamaModel
-from pricing import PricingPlan
-from conversation import Conversation
-from manager import ModelManager
-from exceptions import InvalidPromptError
+from .conversation import Conversation
+from .exceptions import InvalidPromptError
+from .manager import ModelManager
+from .models import GPTModel, LlamaModel
+from .pricing import PricingPlan
 
 
 def initial_state():
@@ -515,5 +515,10 @@ with gr.Blocks(title="Model Manager") as demo:
     )
 
 
-if __name__ == "__main__":
+def launch() -> None:
+    """Launch the Gradio application."""
     demo.launch()
+
+
+if __name__ == "__main__":
+    launch()

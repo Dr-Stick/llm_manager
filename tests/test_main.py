@@ -1,8 +1,8 @@
-from models import LanguageModel, GPTModel, LlamaModel
-from manager import ModelManager
-from conversation import Conversation
-from pricing import PricingPlan
-from exceptions import InvalidPromptError
+from llm_manager.conversation import Conversation
+from llm_manager.exceptions import InvalidPromptError
+from llm_manager.manager import ModelManager
+from llm_manager.models import GPTModel, LanguageModel, LlamaModel
+from llm_manager.pricing import PricingPlan
 
 
 def prompt_float(

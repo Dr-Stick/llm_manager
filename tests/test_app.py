@@ -2,11 +2,11 @@
 
 from textwrap import dedent
 
-from conversation import Conversation
-from exceptions import InvalidPromptError
-from manager import ModelManager
-from models import GPTModel, LanguageModel, LlamaModel
-from pricing import PricingPlan
+from llm_manager.conversation import Conversation
+from llm_manager.exceptions import InvalidPromptError
+from llm_manager.manager import ModelManager
+from llm_manager.models import GPTModel, LanguageModel, LlamaModel
+from llm_manager.pricing import PricingPlan
 
 MENU = """
 ========== LLM Manager ==========

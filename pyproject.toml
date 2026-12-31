@@ -1,19 +1,28 @@
 [project]
-name = "docstring"
+name = "llm-manager"
 version = "0.1.0"
-description = "Add your description here"
+description = "A language model management system"
 readme = "README.md"
 authors = [
-    { name = "suhail aftab", email = "github@sohailoo.com" }
+    { name = "Suhail Aftab", email = "github@sohailoo.com" }
 ]
-requires-python = ">=3.15.2"
+requires-python = ">=3.12"
 dependencies = [
     "gradio>=6.32.0",
 ]
 
 [project.scripts]
-docstring = "docstring:main"
+llm-manager = "llm_manager.cli:main"
+llm-manager-ui = "llm_manager.gradio_app:launch"
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "llm_manager"
+module-root = "src"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
